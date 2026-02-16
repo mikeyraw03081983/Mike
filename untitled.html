@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ghost of Kensington Avenue - Michael Owen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #2c2c2c;
+            background-color: #f4f4f0;
+        }
+
+        /* Hero Section with Kensington Ave Image */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://kimi-web-img.moonshot.cn/img/i0.wp.com/d4354bfcd9bb41c5d37ce367bfa42f8a7b878b5d.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #f4f4f0;
+            padding: 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            border-bottom: 3px solid #c9a961;
+            padding-bottom: 20px;
+            display: inline-block;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5em;
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #c9a961;
+            font-weight: normal;
+        }
+
+        .hero .author {
+            font-size: 1.2em;
+            margin-top: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.9em;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(20, 20, 20, 0.95);
+            padding: 15px 0;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        nav.visible {
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        nav a {
+            color: #c9a961;
+            text-decoration: none;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f4f4f0;
+        }
+
+        /* Content Sections */
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .dedication {
+            text-align: center;
+            margin: 80px 0;
+            font-style: italic;
+            color: #555;
+            border-top: 1px solid #c9a961;
+            border-bottom: 1px solid #c9a961;
+            padding: 40px 20px;
+        }
+
+        .dedication strong {
+            display: block;
+            margin-top: 15px;
+            color: #2c2c2c;
+            font-style: normal;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin: 60px 0 30px 0;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 4px solid #c9a961;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin: 40px 0 20px 0;
+            color: #333;
+            font-style: italic;
+        }
+
+        p {
+            margin-bottom: 1.5em;
+            text-align: justify;
+            font-size: 1.1em;
+            line-height: 1.9;
+        }
+
+        .quote {
+            font-size: 1.3em;
+            font-style: italic;
+            color: #555;
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            border-left: none;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        .image-caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* Photo Gallery */
+        .photo-section {
+            background: #1a1a1a;
+            color: #f4f4f0;
+            padding: 80px 20px;
+            margin: 60px 0;
+        }
+
+        .photo-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .kensington-photo {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border: 5px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin: 20px 0;
+        }
+
+        .caption {
+            color: #999;
+            font-style: italic;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: #666;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9em;
+            border-top: 3px solid #c9a961;
+        }
+
+        .footer strong {
+            color: #c9a961;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            .hero .subtitle {
+                font-size: 1.1em;
+            }
+            h2 {
+                font-size: 1.5em;
+            }
+            p {
+                font-size: 1em;
+            }
+            nav ul {
+                gap: 15px;
+                font-size: 0.8em;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .hero {
+                height: auto;
+                padding: 40px 20px;
+                background: #333 !important;
+                -webkit-print-color-adjust: exact;
+            }
+            nav {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <ul>
+            <li><a href="#prologue">Prologue</a></li>
+            <li><a href="#part1">The Tent</a></li>
+            <li><a href="#part2">The Pale Girl</a></li>
+            <li><a href="#part3">The Skeleton</a></li>
+            <li><a href="#part4">York</a></li>
+            <li><a href="#epilogue">Epilogue</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p class="subtitle">A Memoir of Love, Loss, and the Long Road Back</p>
+            <h1>The Ghost of Kensington Avenue</h1>
+            <p class="author">By Michael Owen</p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">Born March 8, 1983</p>
+        </div>
+        <div class="scroll-indicator">Scroll to begin ↓</div>
+    </header>
+
+    <div class="content">
+        <div class="dedication">
+            <p>For Jessica Joniec</p>
+            <p>July 21, 1982 – May 9, 2022</p>
+            <strong>Green eyes that saw through the darkness</strong>
+        </div>
+
+        <h2 id="prologue">Prologue: The Weight of Eighty Pounds</h2>
+        
+        <p>I used to measure my life in grams and bags. Then I measured it in the space between heartbeats—the ones that continued and the ones that stopped. I am Michael Owen, born March 8, 1983, and I have died twice. Once on Allegheny Avenue, clinically dead from an overdose three months after Jessica passed, until a stranger's Narcan slammed me back to life, and once in the arms of my girlfriend while she slipped away from me forever.</p>
+
+        <p>This is not a redemption story. This is not a cautionary tale wrapped in a bow. This is what remains when everything else has been stripped away: the truth about what love looks like when it's drowning, what loss tastes like when it's served on a dirty spoon, and what survival means when you don't deserve it but get it anyway.</p>
+
+        <h2 id="part1">Part I: The Tent</h2>
+
+        <p>We arrived in July 2021, Jessica and I, when the Philadelphia heat was making the pavement sweat. Kensington Avenue wasn't new to me, but living <em>on</em> it was. We pitched our tent at Kensington and Jasper, right there on the corner where the avenue meets the side street. The El—the elevated train—rumbled overhead every few minutes like a mechanical god, shaking the ground and drowning out conversations, but we weren't directly under it. We were on the street, on the concrete, where the traffic of desperate people flowed day and night.</p>
+
+        <p>Jessica had green eyes. Not the kind you find in poems about meadows, but the kind that looked like bottle glass found in alleyways—sharp, reflective, holding light even when everything around us went dark. Her black hair would get matted in the humidity, and she'd pull it back with rubber bands she found on the street.</p>
+
+        <p>She was beautiful. Even when the drugs made her skin gray, even when the "dates" started.</p>
+
+        <p>That's what we called them. Dates. The men who picked her up in cars with tinted windows, who took her to motels that charged by the hour on Roosevelt Boulevard. But sometimes they didn't even bother with the cars or the motels. Sometimes they just wanted her right there on the street—behind the corner store, in the alley next to the check-cashing place, or up against the brick wall of the abandoned house on Jasper. She would disappear around the corner for ten minutes, twenty, while I sat in the tent trying not to hear, trying not to imagine, trying not to go insane with the knowledge of what was happening thirty feet away.</p>
+
+        <p>I was shooting meth by then. Crystal had become my answer to the dates—if I couldn't stop them, I could speed through them. My heart would race while time crawled. Every minute she was gone was an hour. Every hour was a year.</p>
+
+        <div class="quote">
+            "Our tent was a battlefield. Rain destroyed it weekly—the kind of Philadelphia downpours that come sudden and biblical, turning our floor into a swamp."
+        </div>
+
+        <p>We were robbed so many times I stopped counting. Sometimes while we were sleeping, sometimes while we were gone trying to score. They took our blankets, our food stamps, our hope.</p>
+
+        <p>Jessica would be gone long hours and come back with nothing. Empty pockets, empty eyes. "The guy didn't pay," she'd say. Or "I got robbed." Or she'd say nothing at all and just crawl into the wet blankets, her body shaking from withdrawal or shame or both.</p>
+
+        <p>We fought. God, we fought. Screaming matches at Kensington and Jasper at 3 AM, our voices echoing off the brick walls of abandoned factories, competing with the rumble of the El overhead. I'd accuse her of holding out on me. She'd scream that I didn't understand what she had to do to survive. We were both right. We were both killing each other slowly.</p>
+
+        <h2 id="part2">Part II: The Pale Girl</h2>
+
+        <p>By the spring of 2022, Jessica was already fading. Not metaphorically—literally. Her skin had gone the color of old candle wax, translucent and wrong. She was sick all the time, coughing up blood sometimes, sleeping for fourteen hours straight. I knew she was using more than she was sharing with me. I knew the dates were getting riskier, the Johns rougher. I knew, and I did nothing, because I was too busy trying to keep myself from falling off the edge.</p>
+
+        <p>May 9th, 2022, was a bright, sunny, warm day. The kind of spring day that makes the rest of Philadelphia feel alive—kids playing, music playing from open windows, the smell of cut grass drifting down from the neighborhoods above Kensington. We woke up at Kensington and Jasper to light streaming through the tent fabric, turning everything golden. The tent still smelled like mildew and copper, but for once, it was dry.</p>
+
+        <p>Jessica said she felt cold despite the warmth outside. It was seventy degrees and sunny, but she was shivering. We used together—heroin this time, no crack, just the downer to take the edge off the sickness. She said it was good stuff. Strong.</p>
+
+        <p>She went out first. Her eyes rolled back, and she slipped sideways onto the tent floor. I remember thinking she was just nodding out hard, that she'd come back around in a few minutes like always. I shook her. Her name, over and over: "Jessica. Jessica. Jessica."</p>
+
+        <p>Her lips were blue. Her green eyes were half-open, staring at the tent ceiling. I slapped her. I poured water on her face. I screamed at her while the traffic rolled past on Kensington Avenue, drowning out my begging. I held her in my arms, this girl I had loved and failed and betrayed and needed, and felt her heart stop beating against my chest.</p>
+
+        <div class="quote">
+            "I didn't call 911. I couldn't. My phone was dead, stolen, or traded—I don't remember which. I sat there with her for two hours, rocking her, talking to her..."
+        </div>
+
+        <p>I told her I was sorry. I told her I loved her. I told her things I should have said when she could hear them.</p>
+
+        <p>When I finally laid her down, she was stiffening. I walked out of the tent at Kensington and Jasper into that bright, warm sunshine, and kept walking. I didn't look back. I didn't look back at the only person who had loved me in that place.</p>
+
+        <h2 id="part3">Part III: The Skeleton</h2>
+
+        <p>Without Jessica, I became a ghost haunting my own body. Three months of grief hit me like a truck, wave after wave that I drowned with more drugs. I stopped eating. I stopped caring. I weighed 120 pounds when she died. By August, I weighed eighty pounds. Eighty pounds at six foot two is not a human being—that's a skeleton with skin draped over it, waiting to fall apart.</p>
+
+        <p>I was dying. I knew I was dying. My ribs showed like xylophone keys. My teeth were rotting out. I would walk from Somerset to Allegheny and have to sit down three times, my heart hammering against my sternum like it wanted to escape.</p>
+
+        <p>I stole. I lied. I did things I'm not proud of to get well. Jessica was gone, and I couldn't join her fast enough.</p>
+
+        <p>Then came the night I actually died. August 2022—about three months after Jessica passed, when the summer heat was still thick and heavy over the city. I bought a bag off Jasper Street from a kid I didn't know. They called it Mountain Dew. I shot it right there on Allegheny Avenue. It burned going in. That's how you know—when it feels like liquid fire instead of the usual slow warmth.</p>
+
+        <p>I died on the ground on Allegheny Avenue. My heart stopped. I was gone. No pulse, no breath, just the void. But someone—I'll never know who—found me there on that sidewalk. They had Narcan. They slammed it into me and I came back gasping, choking on the air I didn't deserve, my heart restarting with an electric jolt of pain. I woke up with a broken arm—I had fallen on it when I passed out, snapped the bone clean. The pain was exquisite, a symphony of agony that cut through the dope sickness like a knife.</p>
+
+        <p>Someone called 911. Maybe the same person who saved me, maybe a bystander—I don't know. I was hallucinating by then, seeing Jessica's green eyes in the water stains on the ceiling of the ambulance.</p>
+
+        <p>Temple Hospital saved my body. They treated the break, detoxed me enough so I wouldn't seize, and asked me questions I couldn't answer. When they found out I had a father in York, Pennsylvania, they arranged the transfer. I didn't go to rehab. I didn't get on Suboxone or methadone. I just went north, to my dad's house, with a cast on my arm and a hole in my chest where my heart used to be.</p>
+
+        <h2 id="part4">Part IV: York</h2>
+
+        <p>I quit cold turkey at my dad's place. No medical assistance, no 12-step programs, no God to pray to. Just me, my father, and the shakes. I lay on his couch for three weeks while my body tried to kill me for denying it what it needed. I vomited until there was blood. I shook uncontrollably. I screamed at shadows.</p>
+
+        <p>But I didn't use. I couldn't. Not because I was strong, but because I was too broken to walk to the corner. Too broken to make a phone call. Too broken to do anything except exist in the pain and let it burn out the infection.</p>
+
+        <p>My father fed me. Simple things—soup, bread, apples. I gained weight slowly. Twenty pounds. Forty. I started to look human again, though I didn't feel human. I felt like a fraud walking around in a body that should have died on Allegheny Avenue.</p>
+
+        <p>I came back to Philadelphia, but I never went back to Kensington. I can't. The El tracks still rumble in my dreams. I still see the green eyes. I still feel the weight of her in my arms when she went cold. I still remember dying on that sidewalk on Allegheny, the darkness, and the sudden violent return to life. I live in Philadelphia now, but Kensington is a ghost town I haunt from a distance.</p>
+
+        <h2 id="epilogue">Epilogue: The Living</h2>
+
+        <p>Today, I live on disability in Philadelphia. The state recognizes that I'm messed up, that the PTSD and the depression and the damage I did to my body and mind qualify me as broken enough to need help. I take medication every morning—little pills that keep the darkness at bay but don't erase it. I see a therapist who listens to me talk about Jessica, about the tent at Kensington and Jasper, about the dates that ripped me apart and the drugs I used to fill the holes.</p>
+
+        <p>I am clean. I am alive. And I am not alone.</p>
+
+        <p>I have a girlfriend named Moranda. I love her. She knows about Jessica—she knows that part of me will always be back there in that tent, holding a girl with green eyes. She understands that I carry ghosts. She loves me anyway.</p>
+
+        <div class="quote">
+            "This is my memoir. Not of triumph, but of survival. Not of victory, but of persistence."
+        </div>
+
+        <p>People ask me sometimes—when they find out where I came from, what I saw—how I did it. How I quit without rehab, without God, without a program. I tell them the truth: I didn't quit. I just stopped. And stopping isn't the same as healing. I'm still wounded. I still wake up at 3 AM thinking I'm back at Kensington and Jasper, waiting for Jessica to come back from a date that never ends.</p>
+
+        <p>I carry Jessica with me. Not as a badge of honor, not as a cautionary tale, but as a weight. She was thirty-nine years old. She liked crossword puzzles. She had a daughter she loved but couldn't reach. She died in my arms on May 9th, 2022, at Kensington and Jasper, because we were both too sick to save each other.</p>
+
+        <p>But I am still here. I am Michael Owen, and I am still here, with Moranda by my side in Philadelphia, learning how to live again. Part of me will always be in that tent at Kensington and Jasper, holding a girl with green eyes who deserved so much better than what the world gave her. But I'm learning that I can carry her memory and still move forward. I can love Jessica and love Moranda too. I can be broken and still be whole enough to love again.</p>
+
+        <div style="margin-top: 80px; text-align: center; font-style: italic; color
